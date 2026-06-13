@@ -1,0 +1,110 @@
+{
+  "name": "loretree",
+  "displayName": "Loretree",
+  "description": "Navigate repository milestones through Git worktrees and their changed files.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:.git",
+    "onView:loretree.milestones"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "loretree.refresh",
+        "title": "Loretree: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "loretree.openFile",
+        "title": "Loretree: Open File"
+      },
+      {
+        "command": "loretree.openMilestoneInNewWindow",
+        "title": "Loretree: Open Milestone in New Window"
+      },
+      {
+        "command": "loretree.copyPath",
+        "title": "Loretree: Copy Path"
+      },
+      {
+        "command": "loretree.copyBranchName",
+        "title": "Loretree: Copy Branch Name"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "loretree",
+          "title": "Loretree",
+          "icon": "resources/loretree.svg"
+        }
+      ]
+    },
+    "views": {
+      "loretree": [
+        {
+          "id": "loretree.milestones",
+          "name": "Milestones"
+        },
+        {
+          "id": "loretree.files",
+          "name": "Files"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "loretree.refresh",
+          "when": "view == loretree.milestones",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "loretree.openMilestoneInNewWindow",
+          "when": "view == loretree.milestones && viewItem == milestone",
+          "group": "navigation"
+        },
+        {
+          "command": "loretree.copyPath",
+          "when": "view == loretree.milestones && viewItem == milestone",
+          "group": "navigation"
+        },
+        {
+          "command": "loretree.copyBranchName",
+          "when": "view == loretree.milestones && viewItem == milestone",
+          "group": "navigation"
+        },
+        {
+          "command": "loretree.copyPath",
+          "when": "view == loretree.milestones && viewItem == milestoneFile",
+          "group": "navigation"
+        },
+        {
+          "command": "loretree.copyPath",
+          "when": "view == loretree.files && viewItem =~ /workspace(File|Folder)/",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.8",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.2"
+  }
+}
